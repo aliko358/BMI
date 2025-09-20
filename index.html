@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Kalkulyatoru</title>
+    <link rel="icon" type="image/png" href="yas.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #908d8d;
+        }
+        .container {
+            background-color: rgb(248, 235, 235);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(57, 57, 57, 0.1);
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 200px;
+            border: 1px solid #000000;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #38c03c;
+            color: rgb(232, 232, 232);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2cb532;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Kalkulyatoru</h2>
+        <div>
+            <label for="weight">Çəki (kq):</label><br>
+            <input type="number" id="weight" placeholder="Çəkinizi daxil edin" required>
+        </div>
+        <div>
+            <label for="height">Boy (sm):</label><br>
+            <input type="number" id="height" placeholder="Boyunuzu daxil edin" required>
+        </div>
+        <button onclick="calculateBMI()">Hesabla</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; 
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(weight) || isNaN(height) || height === 0) {
+                resultDiv.innerHTML = "Zəhmət olmasa düzgün dəyərlər daxil edin!";
+                return;
+            }
+
+            const bmi = (weight / (height * height)).toFixed(2);
+            let message;
+
+            if (bmi < 18.5) {
+                message = `Sizin BMI: ${bmi} (Arıq)`;
+            } else if (bmi >= 18.5 && bmi < 25) {
+                message = `Sizin BMI: ${bmi} (Normal)`;
+            } else if (bmi >= 25 && bmi < 30) {
+                message = `Sizin BMI: ${bmi} (Artıq çəki)`;
+            } else {
+                message = `Sizin BMI: ${bmi} (Piylənmə)`;
+            }
+
+            resultDiv.innerHTML = message;
+        }
+    </script>
+</body>
+</html>
